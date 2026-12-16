@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AutoMZ Market - Encontre carros novos e usados em Moçambique. Pesquise por marca, modelo, preço e localização.">
+<title>AutoMZ Market | Carros em Moçambique</title>
+<style>
+:root{--azul:#0b2a4a;--laranja:#f26b1d;--verde:#25d366;--fundo:#f5f7fa;--texto:#1c2733;--cinza:#6b7785}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--texto);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.container{width:min(1140px,92%);margin:auto}
+.section{padding:64px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.section-label{color:var(--laranja);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:1.8rem;color:var(--azul)}
+.btn-primary,.btn-light,.search-button,.btn-whatsapp{display:inline-block;border:0;border-radius:8px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn-primary,.search-button{background:var(--laranja);color:#fff}
+.btn-light{background:#fff;color:var(--azul)}
+.btn-whatsapp{background:var(--verde);color:#fff}
+
+/* tag Google nos atalhos */
+[data-g],.gtag{position:relative}
+[data-g]::after,.gtag::after{content:"Google ↗";position:absolute;top:-9px;right:-6px;background:#1a73e8;color:#fff;font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:10px;white-space:nowrap;line-height:1.2;pointer-events:none}
+.footer [data-g]::after{position:static;margin-left:6px;display:inline-block}
+.foto-credito{font-size:.75rem;color:var(--cinza);margin-top:18px}
+.foto-credito a{text-decoration:underline}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-weight:800;font-size:1.2rem}.logo span span{color:var(--laranja)}
+.navbar{display:flex;gap:22px;font-size:.92rem}.navbar a:hover{color:var(--laranja)}
+.header-buttons{display:flex;gap:14px;align-items:center}
+.login{font-size:.92rem}
+
+/* hero */
+.hero{background:linear-gradient(135deg,rgba(11,42,74,.95),rgba(11,42,74,.8)),#0b2a4a;color:#fff;padding:70px 0 80px}
+.hero-label{background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;font-size:.85rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:18px 0 10px;line-height:1.15}
+.hero h1 strong{color:var(--laranja)}
+.hero p{max-width:520px;opacity:.9;margin-bottom:28px}
+.search-box{background:#fff;color:var(--texto);border-radius:14px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.search-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.search-tabs button{border:0;background:var(--fundo);padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600}
+.search-tabs button.active{background:var(--azul);color:#fff}
+.search-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.field label{display:block;font-size:.78rem;color:var(--cinza);font-weight:600;margin-bottom:4px}
+select,input,textarea{width:100%;padding:10px;border:1px solid #d5dbe2;border-radius:8px;font:inherit;background:#fff}
+.search-button{height:42px}
+
+/* marcas */
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.brand-card{background:var(--fundo);border-radius:12px;padding:18px;text-align:center;font-weight:600}
+.brand-logo{width:48px;height:48px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:800;margin:0 auto 8px}
+
+/* carros */
+.featured{background:var(--fundo)}
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.car-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.car-image{position:relative;height:160px;background:linear-gradient(135deg,#dbe4ee,#b8c8da);display:grid;place-items:center;font-size:3rem}
+.car-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--laranja);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:12px;z-index:1}
+.favorite{position:absolute;top:8px;right:8px;z-index:1;border:0;background:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;color:#d33}
+.car-info{padding:16px}.car-year{font-size:.8rem;color:var(--cinza)}
+.car-info h3{color:var(--azul)}.car-version{font-size:.85rem;color:var(--cinza)}
+.specifications{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:.78rem}
+.specifications span{background:var(--fundo);padding:3px 8px;border-radius:6px}
+.car-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.car-bottom strong{color:var(--laranja)}.car-bottom a{font-size:.85rem;font-weight:700;color:var(--azul)}
+
+/* tipos */
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.type-card{border:1px solid #e3e8ee;border-radius:12px;padding:22px;text-align:center}
+.type-card span{font-size:2rem}.type-card h3{color:var(--azul)}.type-card p{font-size:.85rem;color:var(--cinza)}
+
+/* vender */
+.sell-section{background:var(--azul);color:#fff;padding:54px 0}
+.sell-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.sell-section h2{color:#fff;margin:4px 0}
+
+/* sugestões / feedback */
+.help{background:var(--fundo)}
+.help-card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);max-width:760px;margin:auto;overflow:hidden}
+.help-tabs{display:flex}
+.help-tabs button{flex:1;padding:15px;border:0;background:#e9eef4;font-weight:700;cursor:pointer;font-size:.95rem;color:var(--cinza)}
+.help-tabs button.active{background:#fff;color:var(--azul);box-shadow:inset 0 -3px 0 var(--laranja)}
+.help-panel{display:none;padding:24px}.help-panel.active{display:block}
+.help-panel form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.help-panel .full{grid-column:1/-1}
+.help-panel label{display:block;font-size:.8rem;font-weight:600;margin-bottom:4px}
+.help-actions{display:flex;gap:12px;flex-wrap:wrap}
+.help-note{font-size:.8rem;color:var(--cinza);margin-top:4px}
+
+/* stats */
+.stats{background:var(--laranja);color:#fff;padding:36px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
+.stats strong{display:block;font-size:1.9rem}
+
+/* footer */
+.footer{background:#071a2e;color:#c6d0db;padding-top:48px;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;padding-bottom:32px}
+.footer h4{color:#fff;margin-bottom:10px}
+.footer-grid a,.footer-grid span{display:block;margin-bottom:6px}
+.footer a:hover{color:var(--laranja)}
+.footer-logo{color:#fff;margin-bottom:8px;display:block}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:16px 0}
+.footer-bottom .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.footer-bottom a{margin-left:14px}
+
+/* flutuantes */
+.whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--verde);color:#fff;padding:12px 18px;border-radius:30px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.back-to-top{position:fixed;left:18px;bottom:18px;z-index:60;background:var(--azul);color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 20px;border-radius:24px;opacity:0;transition:.3s;z-index:70;pointer-events:none;font-size:.9rem}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media(max-width:760px){.navbar{display:none}.help-panel form{grid-template-columns:1fr}.login{display:none}.whatsapp-float span{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= CABEÇALHO ================= -->
+<header class="header">
+  <div class="container header-content">
+    <a href="#inicio" class="logo">🚘 Auto<span>MZ</span> Market</a>
+    <nav class="navbar">
+      <a href="#inicio">Início</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#carros">Carros</a>
+      <a href="#vender">Vender carro</a>
+      <a href="#sugestoes">Sugestões e feedback</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="header-buttons">
+      <a href="https://accounts.google.com/" class="login" data-g="https://accounts.google.com/">Entrar</a>
+      <a href="#vender" class="btn-primary">Publicar anúncio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= INÍCIO / PESQUISA ================= -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <span class="hero-label">🚗 O seu próximo carro está aqui</span>
+    <h1>Encontre o carro ideal<br><strong>em Moçambique</strong></h1>
+    <p>Pesquise entre centenas de veículos novos e usados disponíveis em todo o país.</p>
+
+    <div class="search-box">
+      <div class="search-tabs" id="searchTabs">
+        <button class="active" data-mode="">Comprar carro</button>
+        <button data-mode="novos">Carros novos</button>
+        <button data-mode="usados">Carros usados</button>
+      </div>
+      <div class="search-fields">
+        <div class="field"><label>Marca</label>
+          <select><option value="">Todas as marcas</option><option>Toyota</option><option>Nissan</option><option>Mazda</option><option>Honda</option><option>Mercedes-Benz</option><option>BMW</option><option>Volkswagen</option><option>Hyundai</option><option>Ford</option></select></div>
+        <div class="field"><label>Modelo</label>
+          <select><option value="">Todos os modelos</option><option>Hilux</option><option>RAV4</option><option>Prado</option><option>Fortuner</option><option>Note</option><option>Navara</option><option>Demio</option><option>Axela</option><option>Fit</option></select></div>
+        <div class="field"><label>Preço máximo</label>
+          <select><option value="">Qualquer preço</option><option>500.000 MT</option><option>750.000 MT</option><option>1.000.000 MT</option><option>1.500.000 MT</option><option>2.000.000 MT</option><option>3.000.000 MT</option></select></div>
+        <div class="field"><label>Localização</label>
+          <select><option value="">Todo Moçambique</option><option>Maputo Cidade</option><option>Maputo Província</option><option>Matola</option><option>Gaza</option><option>Inhambane</option><option>Sofala</option><option>Manica</option><option>Tete</option><option>Zambézia</option><option>Nampula</option><option>Cabo Delgado</option><option>Niassa</option></select></div>
+        <button class="search-button gtag" id="btnPesquisar">🔍 Pesquisar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARCAS ================= -->
+<section class="section" id="marcas">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="section-label">Explore</span><h2>Marcas populares</h2></div>
+      <a href="#" data-g="marcas de carros mais vendidas em Moçambique">Ver todas →</a>
+    </div>
+    <div class="brand-grid">
+      <a href="#" class="brand-card" data-g="Toyota carros à venda Moçambique"><div class="brand-logo">T</div>Toyota</a>
+      <a href="#" class="brand-card" data-g="Nissan carros à venda Moçambique"><div class="brand-logo">N</div>Nissan</a>
+      <a href="#" class="brand-card" data-g="Mazda carros à venda Moçambique"><div class="brand-logo">M</div>Mazda</a>
+      <a href="#" class="brand-card" data-g="Honda carros à venda Moçambique"><div class="brand-logo">H</div>Honda</a>
+      <a href="#" class="brand-card" data-g="BMW carros à venda Moçambique"><div class="brand-logo">B</div>BMW</a>
+      <a href="#" class="brand-card" data-g="Mercedes carros à venda Moçambique"><div class="brand-logo">M</div>Mercedes</a>
+      <a href="#" class="brand-card" data-g="Volkswagen carros à venda Moçambique"><div class="brand-logo">V</div>Volkswagen</a>
+      <a href="#" class="brand-card" data-g="Ford carros à venda Moçambique"><div class="brand-logo">F</div>Ford</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARROS EM DESTAQUE ================= -->
+<section class="section featured" id="carros">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="section-label">O que está em alta</span><h2>Carros mais procurados</h2></div>
+      <a href="#" data-g="carros à venda em Moçambique">Ver todos os carros →</a>
+    </div>
+    <div class="cars-grid">
+
+      <article class="car-card">
+        <div class="car-image">🛻<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Hilux_(1).jpg?width=640" loading="lazy" alt="Toyota Hilux" onerror="this.remove()">
+          <span class="badge">Destaque</span><button class="favorite" aria-label="Favorito">♡</button></div>
+        <div class="car-info"><span class="car-year">2021</span><h3>Toyota Hilux</h3>
+          <p class="car-version">2.8 GD-6 • Diesel • Automática</p>
+          <div class="specifications"><span>⚙ Automática</span><span>⛽ Diesel</span><span>📍 Maputo</span></div>
+          <div class="car-bottom"><strong>2.850.000 MT</strong><a href="#" data-g="Toyota Hilux 2.8 GD-6 2021 à venda Moçambique">Ver detalhes</a></div></div>
+      </article>
+
+      <article class="car-card">
+        <div class="car-image">🚙<img src="https://commons.wikimedia.org/wiki/Special:FilePath/2024_Toyota_RAV4_Cruiser_Hybrid_front.jpg?width=640" loading="lazy" alt="Toyota RAV4" onerror="this.remove()">
+          <span class="badge">Popular</span><button class="favorite" aria-label="Favorito">♡</button></div>
+        <div class="car-info"><span class="car-year">2020</span><h3>Toyota RAV4</h3>
+          <p class="car-version">2.0 • Gasolina • Automática</p>
+          <div class="specifications"><span>⚙ Automática</span><span>⛽ Gasolina</span><span>📍 Matola</span></div>
+          <div class="car-bottom"><strong>1.850.000 MT</strong><a href="#" data-g="Toyota RAV4 2.0 2020 à venda Moçambique">Ver detalhes</a></div></div>
+      </article>
+
+      <article class="car-card">
+        <div class="car-image">🛻<img src="https://commons.wikimedia.org/wiki/Special:FilePath/2018_Nissan_Navara_N-Guard_DCi_Automatic_2.3_Front.jpg?width=640" loading="lazy" alt="Nissan Navara" onerror="this.remove()">
+          <button class="favorite" aria-label="Favorito">♡</button></div>
+        <div class="car-info"><span class="car-year">2019</span><h3>Nissan Navara</h3>
+          <p class="car-version">2.3 dCi • Diesel • 4x4</p>
+          <div class="specifications"><span>⚙ Automática</span><span>⛽ Diesel</span><span>📍 Maputo</span></div>
+          <div class="car-bottom"><strong>1.950.000 MT</strong><a href="#" data-g="Nissan Navara 2.3 dCi 4x4 2019 à venda Moçambique">Ver detalhes</a></div></div>
+      </article>
+
+      <article class="car-card">
+        <div class="car-image">🚗<img src="https://commons.wikimedia.org/wiki/Special:FilePath/2016-2019_Mazda_Demio_XD_Touring_AWD.jpg?width=640" loading="lazy" alt="Mazda Demio" onerror="this.remove()">
+          <span class="badge">Boa oferta</span><button class="favorite" aria-label="Favorito">♡</button></div>
+        <div class="car-info"><span class="car-year">2018</span><h3>Mazda Demio</h3>
+          <p class="car-version">1.3 Skyactiv • Gasolina</p>
+          <div class="specifications"><span>⚙ Automática</span><span>⛽ Gasolina</span><span>📍 Matola</span></div>
+          <div class="car-bottom"><strong>650.000 MT</strong><a href="#" data-g="Mazda Demio 1.3 Skyactiv 2018 à venda Moçambique">Ver detalhes</a></div></div>
+      </article>
+
+<p class="foto-credito">Fotos reais de <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (licenças livres): <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hilux_(1).jpg" target="_blank" rel="noopener noreferrer">Hilux</a>, <a href="https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Cruiser_Hybrid_front.jpg" target="_blank" rel="noopener noreferrer">RAV4</a>, <a href="https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_N-Guard_DCi_Automatic_2.3_Front.jpg" target="_blank" rel="noopener noreferrer">Navara</a>, <a href="https://commons.wikimedia.org/wiki/File:2016-2019_Mazda_Demio_XD_Touring_AWD.jpg" target="_blank" rel="noopener noreferrer">Demio</a>. As fotos são ilustrativas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIAS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="section-label">Encontre por categoria</span><h2>O que procura?</h2></div>
+    </div>
+    <div class="type-grid">
+      <a href="#" class="type-card" data-g="SUV 4x4 usados à venda Moçambique"><span>🚙</span><h3>SUV</h3><p>4x4 e veículos familiares</p></a>
+      <a href="#" class="type-card" data-g="pickups Hilux Navara à venda Moçambique"><span>🛻</span><h3>Pickups</h3><p>Hilux, Navara e muito mais</p></a>
+      <a href="#" class="type-card" data-g="carros compactos económicos à venda Moçambique"><span>🚗</span><h3>Compactos</h3><p>Económicos para cidade</p></a>
+      <a href="#" class="type-card" data-g="carros de luxo à venda Maputo"><span>🏎️</span><h3>Luxo</h3><p>Conforto e desempenho</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENDER ================= -->
+<section class="sell-section" id="vender">
+  <div class="container sell-content">
+    <div>
+      <span class="section-label">Venda o seu carro</span>
+      <h2>Tem um carro para vender?</h2>
+      <p>Publique o seu anúncio no AutoMZ Market e encontre compradores em Moçambique.</p>
+    </div>
+    <a href="https://wa.me/258871682039?text=Ol%C3%A1%2C%20quero%20publicar%20um%20an%C3%BAncio%20no%20AutoMZ%20Market."
+       class="btn-light" target="_blank" rel="noopener noreferrer">Publicar anúncio →</a>
+  </div>
+</section>
+
+<!-- ================= SUGESTÕES E FEEDBACK ================= -->
+<section class="section help" id="sugestoes">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="section-label">A sua opinião conta</span><h2>Sugestões e feedback</h2></div>
+    </div>
+
+    <div class="help-card">
+      <div class="help-tabs" role="tablist">
+        <button class="active" data-tab="tab-carro" role="tab">🚗 Carro que procuro</button>
+        <button data-tab="tab-feedback" role="tab">💬 Feedback</button>
+      </div>
+
+      <!-- aba 1 -->
+      <div class="help-panel active" id="tab-carro">
+        <form data-wa="Procuro um carro">
+          <div><label>O seu nome</label><input name="Nome" required></div>
+          <div><label>Telefone</label><input name="Telefone" type="tel" placeholder="84 000 0000"></div>
+          <div><label>Marca</label><input name="Marca" placeholder="Ex.: Toyota"></div>
+          <div><label>Modelo</label><input name="Modelo" placeholder="Ex.: Hilux"></div>
+          <div><label>Orçamento (MT)</label><input name="Orçamento" placeholder="Ex.: 1.000.000"></div>
+          <div><label>Localização</label><input name="Localização" placeholder="Ex.: Maputo"></div>
+          <div class="full"><label>Descreva o carro que procura</label>
+            <textarea name="Detalhes" rows="4" placeholder="Ano, cor, combustível, caixa, 4x4..."></textarea></div>
+          <div class="full help-actions">
+            <button type="submit" class="btn-whatsapp">Enviar pelo WhatsApp</button>
+          </div>
+          <p class="full help-note">Ao enviar, abre-se o WhatsApp com a sua mensagem pronta para a equipa AutoMZ.</p>
+        </form>
+      </div>
+
+      <!-- aba 2 -->
+      <div class="help-panel" id="tab-feedback">
+        <form data-wa="Feedback">
+          <div><label>O seu nome (opcional)</label><input name="Nome"></div>
+          <div><label>Tipo</label>
+            <select name="Tipo"><option>Elogio</option><option>Sugestão</option><option>Problema no site</option><option>Outro</option></select></div>
+          <div class="full"><label>A sua mensagem</label>
+            <textarea name="Mensagem" rows="5" required placeholder="Diga-nos o que podemos melhorar..."></textarea></div>
+          <div class="full help-actions">
+            <button type="submit" class="btn-whatsapp">Enviar pelo WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:22px">
+      Prefere falar já? <a href="https://wa.me/258871682039?text=Ol%C3%A1%2C%20AutoMZ%20Market.%20Preciso%20de%20informa%C3%A7%C3%B5es."
+        target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="margin-left:8px">💬 Falar no WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= ESTATÍSTICAS ================= -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong>1.500+</strong><span>Carros anunciados</span></div>
+    <div><strong>850+</strong><span>Vendedores</span></div>
+    <div><strong>11</strong><span>Províncias</span></div>
+    <div><strong>10.000+</strong><span>Utilizadores</span></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="footer" id="contacto">
+  <div class="container footer-grid">
+    <div>
+      <a href="#inicio" class="logo footer-logo">🚘 AutoMZ Market</a>
+      <p>A plataforma moçambicana para encontrar, comprar e vender carros.</p>
+    </div>
+    <div>
+      <h4>Comprar</h4>
+      <a href="#carros">Carros em destaque</a>
+      <a href="#" data-g="carros usados à venda Moçambique">Carros usados</a>
+      <a href="#" data-g="carros novos concessionários Moçambique">Carros novos</a>
+      <a href="#sugestoes">Pedir um carro</a>
+    </div>
+    <div>
+      <h4>Vender</h4>
+      <a href="#vender">Publicar anúncio</a>
+      <a href="#" data-g="como vender carro online em Moçambique">Como funciona</a>
+      <a href="#" data-g="preço de carros usados em Moçambique">Preços</a>
+      <a href="#" data-g="dicas para vender carro usado">Dicas de venda</a>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <a href="https://wa.me/258871682039" target="_blank" rel="noopener noreferrer">💬 WhatsApp +258 87 168 2039</a>
+      <a href="tel:+258871682039">📞 +258 87 168 2039</a>
+      <a href="mailto:info@automz.co.mz">✉ info@automz.co.mz</a>
+      <a href="#" data-g="https://www.google.com/maps/search/?api=1&query=Maputo+Moçambique">📍 Maputo, Moçambique</a>
+      <a href="#sugestoes">Enviar feedback</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2026 AutoMZ Market. Todos os direitos reservados.</span>
+      <div><a href="#" data-g="https://policies.google.com/terms">Termos de uso</a><a href="#" data-g="https://policies.google.com/privacy">Privacidade</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/258871682039?text=Ol%C3%A1%2C%20AutoMZ%20Market.%20Preciso%20de%20informa%C3%A7%C3%B5es."
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar pelo WhatsApp">
+  💬 <span>Fale connosco</span>
+</a>
+<a href="#inicio" class="back-to-top" aria-label="Voltar ao topo">↑</a>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "258871682039";
+const toast = document.getElementById("toast");
+function aviso(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
+
+const G="https://www.google.com/search?q=";
+document.querySelectorAll("[data-g]").forEach(a=>{
+  const v=a.dataset.g;a.href=v.startsWith("http")?v:G+encodeURIComponent(v);
+  a.target="_blank";a.rel="noopener noreferrer";
+});
+document.addEventListener("click",e=>{const f=e.target.closest(".favorite");if(f)f.textContent=f.textContent==="♡"?"♥":"♡"});
+document.querySelectorAll("#searchTabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#searchTabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}));
+document.getElementById("btnPesquisar").addEventListener("click",()=>{
+  const v=[...document.querySelectorAll(".search-fields select")].map(x=>x.value);
+  const mode=document.querySelector("#searchTabs .active").dataset.mode;
+  const q=[v[0],v[1],"carros",mode,"à venda",v[3]||"Moçambique",v[2]&&"até "+v[2]].filter(Boolean).join(" ");
+  window.open(G+encodeURIComponent(q),"_blank","noopener");
+});
+
+// abas sugestões / feedback
+document.querySelectorAll(".help-tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".help-tabs button,.help-panel").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active");
+}));
+
+// formulários -> WhatsApp
+document.querySelectorAll("form[data-wa]").forEach(f=>f.addEventListener("submit",e=>{
+  e.preventDefault();
+  let m="Olá, AutoMZ Market! "+f.dataset.wa+":\n";
+  new FormData(f).forEach((v,k)=>{if(String(v).trim())m+="• "+k+": "+v+"\n"});
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank","noopener");
+  f.reset();aviso("A abrir o WhatsApp...");
+}));
+</script>
+</body>
+</html>
